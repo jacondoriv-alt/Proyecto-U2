@@ -27,7 +27,8 @@ string Persona :: getTelefono()  {
 }
 
 void Persona :: setTelefono(string tel) {
-    telefono = tel;
+    if (!tel.empty())
+        telefono = tel;
 }
 
 bool Persona :: operator== (Persona& otra)  {
@@ -38,3 +39,5 @@ ostream& operator<< (ostream& os,  Persona& p) {
     os << "DNI: " << p.dni << " | Nombre: " << p.nombre << " | Tel: " << p.telefono;
     return os;
 }
+
+Persona :: ~Persona() {}

@@ -22,10 +22,12 @@ class Persona {
 
         void setTelefono(string);
 
-        virtual void mostrarInfo();
+        virtual void mostrarInfo() const = 0;
 
         bool operator== (Persona&);
         friend ostream& operator<< (ostream&, Persona&);
+
+        virtual ~Persona();
 };
 
 #endif
