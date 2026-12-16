@@ -16,8 +16,9 @@ double ProfesionalSalud::getTarifa() const {
 }
 
 void ProfesionalSalud::setTarifa(double nuevaTarifa) {
-    // Detalle simple: luego conviene validar que nuevaTarifa no sea negativa
-    tarifa = nuevaTarifa;
+    if (nuevaTarifa >= 0.0) {
+        tarifa = nuevaTarifa;
+    }
 }
 
 void ProfesionalSalud::mostrarInfo() const {
