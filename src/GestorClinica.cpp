@@ -60,19 +60,19 @@ bool GestorClinica::cargarDatos() {
     return true;
 }
 
-bool GestorClinica::guardarDatos() const {
+bool GestorClinica::guardarDatos() {
     ofstream archivo(archivoDatos);
     if (!archivo.is_open()) {
         return false;
     }
 
-    for (const auto& p : pacientes) {
+    for (auto& p : pacientes) {
         archivo << "PACIENTE;" << p.getDni() << ";" << p.getNombre() << ";"
                 << p.getTelefono() << ";" << p.getCodigoHistoria() << ";"
                 << p.getSeguro() << "\n";
     }
 
-    for (const auto& prof : profesionales) {
+    for (auto& prof : profesionales) {
         archivo << "PROFESIONAL;" << prof.getDni() << ";" << prof.getNombre() << ";"
                 << prof.getTelefono() << ";" << prof.getEspecialidad() << ";"
                 << prof.getTarifa() << "\n";
@@ -144,7 +144,7 @@ void GestorClinica::listarPacientes() const {
         cout << "No hay pacientes registrados.\n";
         return;
     }
-    for (const auto& p : pacientes) {
+    for (auto& p : pacientes) {
         const Persona* ptr = &p;
         ptr->mostrarInfo();
     }
@@ -155,7 +155,7 @@ void GestorClinica::listarProfesionales() const {
         cout << "No hay profesionales registrados.\n";
         return;
     }
-    for (const auto& prof : profesionales) {
+    for (auto& prof : profesionales) {
         const Persona* ptr = &prof;
         ptr->mostrarInfo();
     }

@@ -20,7 +20,7 @@ public:
     GestorClinica(string archivoDatos = "data/datos_iniciales.txt");
 
     bool cargarDatos();
-    bool guardarDatos() const;
+    bool guardarDatos();
     bool generarReporte(string nombreArchivo) const;
 
     void agregarPaciente(Paciente p);
